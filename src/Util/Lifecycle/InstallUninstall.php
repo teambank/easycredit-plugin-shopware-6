@@ -11,8 +11,10 @@ namespace Netzkollektiv\EasyCredit\Util\Lifecycle;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
+use Shopware\Core\Defaults;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\ContainsFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsAnyFilter;
+use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
 use Shopware\Core\Framework\Plugin\Util\PluginIdProvider;
 use Shopware\Core\Framework\Plugin\Context\UpdateContext;
 use Shopware\Core\Framework\Plugin\Context\InstallContext;
@@ -44,6 +46,10 @@ class InstallUninstall
 
     private EntityRepository $currencyRepository;
 
+    private EntityRepository $salesChannelRepository;
+
+    private EntityRepository $salesChannelPaymentMethodRepository;
+
     private PluginIdProvider $pluginIdProvider;
 
     private string $shopwareVersion;
@@ -57,6 +63,8 @@ class InstallUninstall
         $paymentMethodRepository,
         EntityRepository $countryRepository,
         EntityRepository $currencyRepository,
+        EntityRepository $salesChannelRepository,
+        EntityRepository $salesChannelPaymentMethodRepository,
         PluginIdProvider $pluginIdProvider,
         SystemConfigService $systemConfig,
         string $shopwareVersion,
@@ -66,6 +74,8 @@ class InstallUninstall
         $this->paymentMethodRepository = $paymentMethodRepository;
         $this->countryRepository = $countryRepository;
         $this->currencyRepository = $currencyRepository;
+        $this->salesChannelRepository = $salesChannelRepository;
+        $this->salesChannelPaymentMethodRepository = $salesChannelPaymentMethodRepository;
         $this->pluginIdProvider = $pluginIdProvider;
         $this->shopwareVersion = $shopwareVersion;
         $this->className = $className;
@@ -76,6 +86,7 @@ class InstallUninstall
     {
         $this->addDefaultConfiguration($lifecycleContext);
         $this->addPaymentMethods($lifecycleContext->getContext());
+        $this->assignPaymentMethodsToDefaultStorefront($lifecycleContext->getContext());
     }
 
     public function uninstall(UninstallContext $lifecycleContext): void
@@ -265,6 +276,38 @@ Sie kann beliebig angepasst werden und wird bei Updates nicht überschrieben.',
 
             $this->paymentMethodRepository->upsert([$method], $context);
         }
+    }
+
+    private function assignPaymentMethodsToDefaultStorefront(Context $context): void
+    {
+        $paymentMethodIds = $this->paymentMethodRepository->searchIds(
+            (new Criteria())->addFilter(new EqualsAnyFilter('handlerIdentifier', [
+                InstallmentPaymentHandler::class,
+                BillPaymentHandler::class,
+            ])),
+            $context
+        )->getIds();
+
+        $salesChannelIds = $this->salesChannelRepository->searchIds(
+            (new Criteria())->addFilter(new EqualsFilter('typeId', Defaults::SALES_CHANNEL_TYPE_STOREFRONT)),
+            $context
+        )->getIds();
+
+        $assignments = [];
+        foreach ($salesChannelIds as $salesChannelId) {
+            foreach ($paymentMethodIds as $paymentMethodId) {
+                $assignments[] = [
+                    'salesChannelId' => $salesChannelId,
+                    'paymentMethodId' => $paymentMethodId,
+                ];
+            }
+        }
+
+        if ($assignments === []) {
+            return;
+        }
+
+        $this->salesChannelPaymentMethodRepository->upsert($assignments, $context);
     }
 
     protected function getCountryIds(array $countryIsos, Context $context): array

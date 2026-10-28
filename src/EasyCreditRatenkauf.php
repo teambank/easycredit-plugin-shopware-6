@@ -124,6 +124,8 @@ class EasyCreditRatenkauf extends Plugin
             $this->container->get('payment_method.repository'),
             $this->container->get('country.repository'),
             $this->container->get('currency.repository'),
+            $this->container->get('sales_channel.repository'),
+            $this->container->get('sales_channel_payment_method.repository'),
             $this->container->get(PluginIdProvider::class),
             $this->container->get(SystemConfigService::class),
             (string) $this->container->getParameter('kernel.shopware_version'),
