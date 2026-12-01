@@ -175,6 +175,9 @@ jobs:
                   npm install --global yarn
                   yarn install --frozen-lockfile
                   curl -sS https://get.symfony.com/cli/installer | bash
+                  # The installer location changed from ~/.symfony5/bin to ~/.config/symfony-cli/bin
+                  echo "$HOME/.config/symfony-cli/bin" >> "$GITHUB_PATH"
+                  echo "$HOME/.symfony5/bin" >> "$GITHUB_PATH"
             - name: Setup Playwright
               run: |
                   # platform-plugin-dev v6.4.* and v6.5.* are Debian Bullseye. After
