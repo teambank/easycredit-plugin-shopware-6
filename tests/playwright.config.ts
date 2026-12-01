@@ -70,7 +70,7 @@ if (!process.env.BASE_URL) {
         ...config,
         ...{
             webServer: {
-                command: '~/.symfony5/bin/symfony server:start --dir=/opt/shopware/public --port=80',
+                command: 'symfony server:start --dir=/opt/shopware/public --port=80',
                 url: 'http://localhost/',
                 reuseExistingServer: !process.env.CI,
                 stdout: 'ignore',
