@@ -1,0 +1,9 @@
+{
+  "features": {
+    "ghcr.io/shyim/devcontainers-features/shopware-cli:0": {
+      "version": "0.0.2",
+      "resolved": "ghcr.io/shyim/devcontainers-features/shopware-cli@sha256:25b2c5255189702a0955122df51bb24b6266edf329745982c377a9940bb8dd7e",
+      "integrity": "sha256:25b2c5255189702a0955122df51bb24b6266edf329745982c377a9940bb8dd7e"
+    }
+  }
+}

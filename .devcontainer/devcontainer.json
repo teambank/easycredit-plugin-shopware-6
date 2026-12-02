@@ -1,0 +1,23 @@
+// Dockware Shopware with the plugin mounted, see ../docker-compose.yml.
+// API credentials are read from ../.env by boot_end.sh.
+{
+	"name": "easyCredit Shopware 6 (Dockware)",
+	"dockerComposeFile": [
+		"../docker-compose.yml",
+		"docker-compose.yml"
+	],
+	"service": "shopware",
+	"workspaceFolder": "/var/www/html/custom/plugins/EasyCreditRatenkauf/",
+	"postStartCommand": "./.devcontainer/postStartCommand.sh",
+	"features": {
+		"ghcr.io/shyim/devcontainers-features/shopware-cli:0": {}
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"junstyle.php-cs-fixer",
+				"bmewburn.vscode-intelephense-client"
+			]
+		}
+	}
+}

@@ -1,0 +1,4 @@
+services:
+  shopware:
+    # Keep the container running while the editor is attached.
+    command: sleep infinity
