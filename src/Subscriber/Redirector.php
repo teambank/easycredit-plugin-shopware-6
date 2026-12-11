@@ -112,7 +112,9 @@ class Redirector implements EventSubscriberInterface
         }
 
         $salesChannelContext = $event->getSalesChannelContext();
-        $cart = $event->getPage()->getCart();
+        // Start with a freshly calculated cart (as PaymentRoute::init does): the confirm page
+        // cart may not yet contain all costs, which leads to an amount mismatch later on.
+        $cart = $this->quoteHelper->getUncachedCart($salesChannelContext);
         $salesChannelId = $salesChannelContext->getSalesChannel()->getId();
 
         $this->debugLogger->debug(

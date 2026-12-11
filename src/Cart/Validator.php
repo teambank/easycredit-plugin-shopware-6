@@ -154,6 +154,15 @@ class Validator implements CartValidatorInterface
         }
 
         if (!$checkout->isAmountValid($quote)) {
+            if (!$this->hasDecision()) {
+                // The transaction can only be updated once it is PREAUTHORIZED. Before the customer
+                // has completed the payment page there is nothing to sync yet; the amount is synced
+                // after the return from the payment page.
+                $this->logValidatorSkip('amount sync before decision', $salesChannelContext);
+
+                return;
+            }
+
             $this->syncQuoteAmount($checkout, $quote, $errors, $salesChannelContext);
 
             return;
@@ -166,6 +175,11 @@ class Validator implements CartValidatorInterface
             );
             $errors->add(new InterestError());
         }
+    }
+
+    private function hasDecision(): bool
+    {
+        return $this->storage->get('summary') !== null;
     }
 
     private function syncQuoteAmount(
