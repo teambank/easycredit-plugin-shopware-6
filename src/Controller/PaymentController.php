@@ -54,6 +54,14 @@ class PaymentController extends StorefrontController
                 ->set('express', false)
                 ->set('error', EasyCreditRatenkauf::GENERIC_STOREFRONT_ERROR_MESSAGE)
                 ->persist();
+        } catch (\Throwable $e) {
+            // e.g. a request without paymentType (crawlers) or a sales channel without easyCredit:
+            // send the customer back to the cart instead of answering with a server error
+            $this->logger->warning('EasyCredit express checkout could not be started', ['exception' => $e]);
+            $this->storage
+                ->set('express', false)
+                ->set('error', EasyCreditRatenkauf::GENERIC_STOREFRONT_ERROR_MESSAGE)
+                ->persist();
         }
 
         if ($this->storage->get('error')) {

@@ -1,0 +1,23 @@
+services:
+
+    shopware:
+      image: dockware/shopware:6.7.15.0
+      # Bound to localhost only, so the shop, MySQL and SSH are not reachable from the network
+      ports:
+         - "127.0.0.1:80:80"
+         - "127.0.0.1:3306:3306"
+         - "127.0.0.1:22:22"
+         - "127.0.0.1:8888:8888"
+         - "127.0.0.1:9999:9999"
+         - "127.0.0.1:9998:9998"
+      volumes:
+         - '.:/var/www/html/custom/plugins/EasyCreditRatenkauf'
+         - './.devcontainer/boot_end.sh:/var/www/boot_end.sh:ro'
+      networks:
+         - web
+      environment:
+         - XDEBUG_ENABLED=1
+
+networks:
+  web:
+    external: false

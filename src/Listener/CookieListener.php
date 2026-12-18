@@ -7,6 +7,7 @@
 
 namespace Netzkollektiv\EasyCredit\Listener;
 
+use Netzkollektiv\EasyCredit\Helper\Payment as PaymentHelper;
 use Shopware\Core\Content\Cookie\Event\CookieGroupCollectEvent;
 use Shopware\Core\Content\Cookie\Service\CookieProvider;
 use Shopware\Core\Content\Cookie\Struct\CookieEntry;
@@ -17,6 +18,13 @@ class CookieListener implements EventSubscriberInterface
 {
     private const EASY_CREDIT_COMPONENTS_COOKIE_KEY = 'easycredit-components';
 
+    private PaymentHelper $paymentHelper;
+
+    public function __construct(PaymentHelper $paymentHelper)
+    {
+        $this->paymentHelper = $paymentHelper;
+    }
+
     public static function getSubscribedEvents(): array
     {
         return [
@@ -26,6 +34,10 @@ class CookieListener implements EventSubscriberInterface
 
     public function __invoke(CookieGroupCollectEvent $event): void
     {
+        if (!$this->paymentHelper->isEasyCreditInSalesChannel($event->getSalesChannelContext())) {
+            return;
+        }
+
         $cookieGroup = $event->cookieGroupCollection->get(
             CookieProvider::SNIPPET_NAME_COOKIE_GROUP_REQUIRED
         );

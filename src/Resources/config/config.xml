@@ -60,7 +60,7 @@
         <input-field type="bool">
             <name>debug</name>
             <label lang="de-DE">Debug-Logging aktivieren</label>
-            <label lang="en-GB">Debug-Logging aktivieren</label>
+            <label lang="en-GB">Enable debug logging</label>
             <helpText lang="de-DE">Aktiviert das Debug-Logging (var/log/netzkollektiv_easycredit_*-YYYY-MM-DD.log).</helpText>
             <helpText lang="en-GB">Enables debug logging (var/log/netzkollektiv_easycredit_*-YYYY-MM-DD.log).</helpText>
         </input-field>

@@ -24,3 +24,12 @@ test-results/
 .cursorignore
 .claude/
 .codex/
+
+# Symlink to the Shopware root, created by the devcontainer postStartCommand
+/shopware
+# Created by the asset build (npm install in a package.json without dependencies)
+/src/Resources/app/storefront/src/package-lock.json
+# Plugin dependencies are resolved by the shop; vendor/ is only for local tooling
+/composer.lock
+# Root dependencies are managed with yarn (yarn.lock)
+/package-lock.json
