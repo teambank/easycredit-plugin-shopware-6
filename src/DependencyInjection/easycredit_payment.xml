@@ -323,6 +323,7 @@
         </service>
 
         <service id="Netzkollektiv\EasyCredit\Listener\CookieListener">
+            <argument type="service" id="Netzkollektiv\EasyCredit\Helper\Payment"/>
             <tag name="kernel.event_subscriber"/>
         </service>
 

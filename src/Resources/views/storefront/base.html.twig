@@ -38,13 +38,15 @@
 
     {{ parent() }}
 
-    {% if page.extensions.easycredit %}
-    <script
-        type="module"
-        src="https://ratenkauf.easycredit.de/api/resource/webcomponents/v3/easycredit-components/easycredit-components.esm.js"
-        fetchpriority="low"
-        defer
-    ></script>
-    {% endif %}
+    {% block easycredit_components_script %}
+        {% if page.extensions.easycredit %}
+        <script
+            type="module"
+            src="https://ratenkauf.easycredit.de/api/resource/webcomponents/v3/easycredit-components/easycredit-components.esm.js"
+            fetchpriority="low"
+            defer
+        ></script>
+        {% endif %}
+    {% endblock %}
 
 {% endblock %}

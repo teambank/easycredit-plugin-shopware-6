@@ -35,24 +35,28 @@
 
 {% block layout_head_javascript_router %}
     {{ parent() }}
+    {% if page.extensions.easycredit.expressProductEnabled or page.extensions.easycredit.expressCartEnabled %}
     <script>
     if (typeof window.router === 'object') {
         window.router['frontend.easycredit.express'] = '{{ path('frontend.easycredit.express') }}';
     }
     </script>
+    {% endif %}
 {% endblock %}
 
 {# >= SW 6.5 #}
 {% block layout_head_javascript_hmr_mode %}
     {{ parent() }}
 
-    {% if page.extensions.easycredit %}
-    <script
-        type="module"
-        src="https://ratenkauf.easycredit.de/api/resource/webcomponents/v3/easycredit-components/easycredit-components.esm.js"
-        fetchpriority="low"
-        defer
-    ></script>
-    {% endif %}
+    {% block easycredit_components_script %}
+        {% if page.extensions.easycredit %}
+        <script
+            type="module"
+            src="https://ratenkauf.easycredit.de/api/resource/webcomponents/v3/easycredit-components/easycredit-components.esm.js"
+            fetchpriority="low"
+            defer
+        ></script>
+        {% endif %}
+    {% endblock %}
 
 {% endblock %}
